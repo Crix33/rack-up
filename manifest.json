@@ -1,1 +1,1 @@
-{"name": "Rack Up", "short_name": "Rack Up", "start_url": "./", "display": "standalone", "orientation": "portrait", "background_color": "#12463f", "theme_color": "#12463f", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
+{"name": "TileCoach", "short_name": "TileCoach", "start_url": "./", "display": "standalone", "orientation": "portrait", "background_color": "#12463f", "theme_color": "#12463f", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
