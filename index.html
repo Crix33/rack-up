@@ -12,7 +12,7 @@ button{font:600 16px system-ui;border:0;border-radius:8px;padding:12px 14px;marg
 .big{font-size:56px;font-weight:800;margin:20px}.buy{background:var(--pink);color:var(--dark);display:block;width:100%}p{min-height:24px}
 #hud{font-weight:700;font-size:15px}</style></head><body><main>
 <h1>Rack Up</h1><div id="hud"></div>
-<nav><button onclick="board()">Board game</button><button onclick="rack()">Rack drill</button><button onclick="two()">Two-letter drill</button><button onclick="shop()">Shop</button></nav>
+<nav><button onclick="board()">Board game</button><button onclick="rack()">Rack drill</button><button onclick="two()">Two-letter drill</button><button onclick="shop()">Rewards</button></nav>
 <div id="v"></div><p id="m" aria-live="polite"></p></main>
 <script src="words.js"></script>
 <script src="long.js"></script>
@@ -37,10 +37,10 @@ function draw(){const r=cur;
 $("v").innerHTML=`<div class="big">${w||"&nbsp;"}</div>${[...r].map((c,i)=>`<button class="t" ${used.includes(i)?"disabled":""} onclick="tap(${i})">${c}<small>${P[c]}</small></button>`).join("")}<div><button onclick="play()">Play word</button><button onclick="w='';used=[];draw()">Clear</button><button onclick="hint()">Hint, 20 coins</button><button onclick="deal();rack()">Next rack</button></div><div>Found ${found.length} of ${words().length}: ${found.join(", ")}</div>`}
 function tap(i){w+=cur[i];used.push(i);draw()}
 function play(){if(!w)return;if(found.includes(w))say("You already played "+w);else if(words().includes(w)){const n=[...w].reduce((a,c)=>a+P[c],0);found.push(w);s.c+=n;say(`${w} scores ${n}`);if(w.length==7){boom();tada()}if(found.length==words().length){say("Rack cleared. Tap Next rack.");boom()}}else say(w+" isn’t in the word list");w="";used=[];save();draw()}
-function hint(){const x=words().find(a=>!found.includes(a));if(!x)return;if(s.c<20)return say("Not enough coins. Visit the shop.");s.c-=20;say(`Try a ${x.length}-letter word starting with ${x[0]}`);save()}
+function hint(){const x=words().find(a=>!found.includes(a));if(!x)return;if(s.c<20)return say("Not enough coins. Tap Rewards.");s.c-=20;say(`Try a ${x.length}-letter word starting with ${x[0]}`);save()}
 function two(){say("");if(s.l<1)return shop("Out of lives.");q=Math.random()<.5?pick(Y):pick(N);$("v").innerHTML=`<div class="big">${q}</div><button onclick="ans(true)">Valid word</button><button onclick="ans(false)">Not a word</button>`}
 function ans(a){const ok=Y.includes(q);let t;if(a==ok){streak++;s.c+=2;s.best=Math.max(s.best,streak);t="Correct.";if(streak%5==0){t=`${streak} in a row!`;boom()}}else{streak=0;s.l--;s.d=Date.now();t=`Missed: ${q} is ${ok?"":"not "}valid.`}save();two();say(t)}
-function shop(t){$("v").innerHTML=`<button class="buy" onclick="get(30,0,'Test ad watched')">Watch an ad for 30 coins</button><button class="buy" onclick="get(0,5,'Test purchase')">Refill 5 lives, US$0.99</button><button class="buy" onclick="get(500,0,'Test purchase')">500 coins, US$2.99</button><button class="buy" onclick="get(0,99,'Test purchase')">Pro pass, US$4.99 a month</button><p>Test mode: no real ads or money.</p>`;say(t||"")}
+function shop(t){$("v").innerHTML=`<button class="buy" onclick="get(30,0,'Test ad')">Watch an ad for 30 coins</button><button class="buy" onclick="get(0,Math.max(0,5-s.l),'Test ad')">Watch an ad to refill lives</button><p>Test mode: no real ads yet.</p><a href="privacy.html" style="color:inherit">Privacy policy</a>`;say(t||"")}
 function get(c,l,t){s.c+=c;s.l+=l;save();say(t+" complete.")}
 save();deal();rack();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")
