@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><title>Rack Up</title>
+<meta name="claude:search" content="Rack Up is a word practice game. Players unscramble tile racks and judge two-letter words, earn coins and spend them on hints. Purchases and ads are simulated.">
+<style>
+:root{box-sizing:border-box;--bg:#12463f;--ink:#f7fbf9;--tile:#ffd66b;--dark:#2b1d05;--pink:#ff8fa3;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:17px system-ui,sans-serif;text-align:center}
+main{max-width:420px;margin:auto;padding:16px}h1{margin:4px;font-size:40px;letter-spacing:-1px}
+button{font:600 16px system-ui;border:0;border-radius:8px;padding:12px 14px;margin:4px;background:var(--ink);color:var(--bg)}
+.t{background:var(--tile);color:var(--dark);font-size:28px;width:48px;height:56px;padding:0;box-shadow:0 4px #b98d22;position:relative}
+.t small{position:absolute;right:4px;bottom:2px;font-size:11px}.t:disabled{opacity:.25}
+.big{font-size:56px;font-weight:800;margin:20px}.buy{background:var(--pink);color:var(--dark);display:block;width:100%}p{min-height:24px}
+</style></head><body><main>
+<h1>Rack Up</h1><div id="hud"></div>
+<nav><button onclick="rack()">Rack drill</button><button onclick="two()">Two-letter drill</button><button onclick="shop()">Shop</button></nav>
+<div id="v"></div><p id="m" aria-live="polite"></p></main>
+<script src="words.js"></script>
+<script>
+const P={A:1,E:1,I:1,O:1,U:1,L:1,N:1,S:1,T:1,R:1,D:2,G:2,B:3,C:3,M:3,P:3,F:4,H:4,V:4,W:4,Y:4,K:5,J:8,X:8,Q:10,Z:10};
+const two2="AA AB AD AE AG AH AI AL AM AN AR AS AT AW AX AY BA BE BI BO DA DE DO ED EF EH EL EM EN ER ES ET EX FA FE GI GO HA HE HI HM HO ID IF IN IS IT JO KA KI LA LI LO MA ME MI MM MO MU MY NA NE NO NU OD OE OF OH OI OM ON OP OR OS OW OX OY PA PE PI QI RE SH SI SO TA TE TI UH UM UN UP UR US UT WE WO XI XU YA YE YO ZA".split(" ");
+const ALL=new Set([...D,...two2]),SEVEN=COMMON;
+let cur,list;
+function deal(){const b=[...SEVEN[Math.random()*SEVEN.length|0]].sort(()=>Math.random()-.5);cur=b.join("");
+list=[...ALL].filter(x=>{const c=[...b];return[...x].every(l=>{const i=c.indexOf(l);if(i<0)return false;c.splice(i,1);return true})})}
+const Y="AA AB AD AE AG AH AI AL AM AN AR AS AT AW AX AY BA BE BI BO DA DE DO ED EF EH EL EM EN ER ES ET EX FA FE GI GO HA HE HI HM HO ID IF IN IS IT JO KA KI LA LI LO MA ME MI MM MO MU MY NA NE NO NU OD OE OF OH OI OM ON OP OR OS OW OX OY PA PE PI QI RE SH SI SO TA TE TI UH UM UN UP UR US UT WE WO XI XU YA YE YO ZA".split(" "),N="AV IB UB IM OG EV IC EC OC".split(" ");
+let s={c:50,l:5,best:0,i:0,d:Date.now()};try{s=JSON.parse(localStorage.rackup)||s}catch(e){}
+if(Date.now()-s.d>36e5){s.l=Math.max(s.l,5);s.d=Date.now()}
+let w="",used=[],found=[],streak=0,q;
+const $=id=>document.getElementById(id),say=t=>$("m").textContent=t,pick=a=>a[Math.random()*a.length|0];
+function boom(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;for(let b=0;b<5;b++)setTimeout(()=>{const x=innerWidth*(.15+Math.random()*.7),y=innerHeight*(.15+Math.random()*.4),c=pick(["#ffd66b","#ff8fa3","#8fe3ff","#fff"]);for(let i=0;i<32;i++){const p=document.createElement("i"),a=i/32*6.283,r=60+Math.random()*70;p.style.cssText=`position:fixed;left:${x}px;top:${y}px;width:7px;height:7px;border-radius:4px;background:${c};pointer-events:none`;document.body.append(p);p.animate([{transform:"none",opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+40}px)`,opacity:0}],{duration:1100,easing:"ease-out",fill:"forwards"}).onfinish=()=>p.remove()}},b*300)}
+function save(){try{localStorage.rackup=JSON.stringify(s)}catch(e){}$("hud").textContent=`Coins ${s.c}, lives ${s.l}, best streak ${s.best}`}
+const words=()=>list;
+function rack(){say("");w="";used=[];found=[];draw()}
+function draw(){const r=cur;
+$("v").innerHTML=`<div class="big">${w||"&nbsp;"}</div>${[...r].map((c,i)=>`<button class="t" ${used.includes(i)?"disabled":""} onclick="tap(${i})">${c}<small>${P[c]}</small></button>`).join("")}<div><button onclick="play()">Play word</button><button onclick="w='';used=[];draw()">Clear</button><button onclick="hint()">Hint, 20 coins</button><button onclick="deal();rack()">Next rack</button></div><div>Found ${found.length} of ${words().length}: ${found.join(", ")}</div>`}
+function tap(i){w+=cur[i];used.push(i);draw()}
+function play(){if(!w)return;if(found.includes(w))say("You already played "+w);else if(words().includes(w)){const n=[...w].reduce((a,c)=>a+P[c],0);found.push(w);s.c+=n;say(`${w} scores ${n}`);if(found.length==words().length){say("Rack cleared. Tap Next rack.");boom()}}else say(w+" isn’t in the word list");w="";used=[];save();draw()}
+function hint(){const x=words().find(a=>!found.includes(a));if(!x)return;if(s.c<20)return say("Not enough coins. Visit the shop.");s.c-=20;say(`Try a ${x.length}-letter word starting with ${x[0]}`);save()}
+function two(){say("");if(s.l<1)return shop("Out of lives.");q=Math.random()<.5?pick(Y):pick(N);$("v").innerHTML=`<div class="big">${q}</div><button onclick="ans(true)">Valid word</button><button onclick="ans(false)">Not a word</button>`}
+function ans(a){const ok=Y.includes(q);let t;if(a==ok){streak++;s.c+=2;s.best=Math.max(s.best,streak);t="Correct.";if(streak%5==0){t=`${streak} in a row!`;boom()}}else{streak=0;s.l--;s.d=Date.now();t=`Missed: ${q} is ${ok?"":"not "}valid.`}save();two();say(t)}
+function shop(t){$("v").innerHTML=`<button class="buy" onclick="get(30,0,'Test ad watched')">Watch an ad for 30 coins</button><button class="buy" onclick="get(0,5,'Test purchase')">Refill 5 lives, US$0.99</button><button class="buy" onclick="get(500,0,'Test purchase')">500 coins, US$2.99</button><button class="buy" onclick="get(0,99,'Test purchase')">Pro pass, US$4.99 a month</button><p>Test mode: no real ads or money.</p>`;say(t||"")}
+function get(c,l,t){s.c+=c;s.l+=l;save();say(t+" complete.")}
+save();deal();rack();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")
+</script></body></html>
