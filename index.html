@@ -10,7 +10,7 @@ button{font:600 16px system-ui;border:0;border-radius:8px;padding:12px 14px;marg
 .t{background:var(--tile);color:var(--dark);font-size:28px;width:48px;height:56px;padding:0;box-shadow:0 4px #b98d22;position:relative}
 .t small{position:absolute;right:4px;bottom:2px;font-size:11px}.t:disabled{opacity:.25}
 .big{font-size:56px;font-weight:800;margin:20px}.buy{background:var(--pink);color:var(--dark);display:block;width:100%}p{min-height:24px}
-</style></head><body><main>
+#hud{font-weight:700;font-size:15px}</style></head><body><main>
 <h1>Rack Up</h1><div id="hud"></div>
 <nav><button onclick="board()">Board game</button><button onclick="rack()">Rack drill</button><button onclick="two()">Two-letter drill</button><button onclick="shop()">Shop</button></nav>
 <div id="v"></div><p id="m" aria-live="polite"></p></main>
@@ -29,7 +29,7 @@ if(Date.now()-s.d>36e5){s.l=Math.max(s.l,5);s.d=Date.now()}
 let w="",used=[],found=[],streak=0,q;
 const $=id=>document.getElementById(id),say=t=>$("m").textContent=t,pick=a=>a[Math.random()*a.length|0];
 function boom(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;for(let b=0;b<5;b++)setTimeout(()=>{const x=innerWidth*(.15+Math.random()*.7),y=innerHeight*(.15+Math.random()*.4),c=pick(["#ffd66b","#ff8fa3","#8fe3ff","#fff"]);for(let i=0;i<32;i++){const p=document.createElement("i"),a=i/32*6.283,r=60+Math.random()*70;p.style.cssText=`position:fixed;left:${x}px;top:${y}px;width:7px;height:7px;border-radius:4px;background:${c};pointer-events:none`;document.body.append(p);p.animate([{transform:"none",opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+40}px)`,opacity:0}],{duration:1100,easing:"ease-out",fill:"forwards"}).onfinish=()=>p.remove()}},b*300)}
-function save(){try{localStorage.rackup=JSON.stringify(s)}catch(e){}$("hud").textContent=`Coins ${s.c}, lives ${s.l}, best streak ${s.best}`}
+function save(){try{localStorage.rackup=JSON.stringify(s)}catch(e){}$("hud").textContent=`COINS ${s.c} LIVES ${s.l} BEST STREAK ${s.best}`}
 const words=()=>list;
 function rack(){say("");w="";used=[];found=[];draw()}
 function draw(){const r=cur;
