@@ -12,9 +12,10 @@ button{font:600 16px system-ui;border:0;border-radius:8px;padding:12px 14px;marg
 .big{font-size:56px;font-weight:800;margin:20px}.buy{background:var(--pink);color:var(--dark);display:block;width:100%}p{min-height:24px}
 </style></head><body><main>
 <h1>Rack Up</h1><div id="hud"></div>
-<nav><button onclick="rack()">Rack drill</button><button onclick="two()">Two-letter drill</button><button onclick="shop()">Shop</button></nav>
+<nav><button onclick="board()">Board game</button><button onclick="rack()">Rack drill</button><button onclick="two()">Two-letter drill</button><button onclick="shop()">Shop</button></nav>
 <div id="v"></div><p id="m" aria-live="polite"></p></main>
 <script src="words.js"></script>
+<script src="long.js"></script>
 <script>
 const P={A:1,E:1,I:1,O:1,U:1,L:1,N:1,S:1,T:1,R:1,D:2,G:2,B:3,C:3,M:3,P:3,F:4,H:4,V:4,W:4,Y:4,K:5,J:8,X:8,Q:10,Z:10};
 const two2="AA AB AD AE AG AH AI AL AM AN AR AS AT AW AX AY BA BE BI BO DA DE DO ED EF EH EL EM EN ER ES ET EX FA FE GI GO HA HE HI HM HO ID IF IN IS IT JO KA KI LA LI LO MA ME MI MM MO MU MY NA NE NO NU OD OE OF OH OI OM ON OP OR OS OW OX OY PA PE PI QI RE SH SI SO TA TE TI UH UM UN UP UR US UT WE WO XI XU YA YE YO ZA".split(" ");
@@ -42,4 +43,5 @@ function shop(t){$("v").innerHTML=`<button class="buy" onclick="get(30,0,'Test a
 function get(c,l,t){s.c+=c;s.l+=l;save();say(t+" complete.")}
 save();deal();rack();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")
-</script></body></html>
+</script>
+<script src="board.js"></script></body></html>
