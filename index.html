@@ -32,7 +32,7 @@ function boom(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return
 let au;function tada(){try{au=au||new AudioContext();au.resume();[[523,0,.14],[784,.16,.9],[659,.16,.9],[1047,.16,.9]].forEach(([f,t,d])=>{const o=au.createOscillator(),g=au.createGain(),a=au.currentTime+t;o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.001,a);g.gain.exponentialRampToValueAtTime(.25,a+.03);g.gain.exponentialRampToValueAtTime(.001,a+d);o.connect(g).connect(au.destination);o.start(a);o.stop(a+d)})}catch(e){}}
 function note1(f,t,d,v,type,trill){try{au=au||new AudioContext();au.resume();const o=au.createOscillator(),g=au.createGain(),a=au.currentTime+t;o.type=type;o.frequency.value=f;if(trill){const l=au.createOscillator(),k=au.createGain();l.frequency.value=32;k.gain.value=trill;l.connect(k).connect(o.frequency);l.start(a);l.stop(a+d)}g.gain.setValueAtTime(.001,a);g.gain.exponentialRampToValueAtTime(v,a+.015);g.gain.exponentialRampToValueAtTime(.001,a+d);o.connect(g).connect(au.destination);o.start(a);o.stop(a+d)}catch(e){}}
 const toot=()=>{note1(2300,0,.16,.2,"sine",180);note1(2300,.2,.6,.22,"sine",180)},plink=()=>{note1(1568,0,.25,.25,"sine");note1(3136,0,.12,.07,"sine")};
-function save(){try{localStorage.rackup=JSON.stringify(s)}catch(e){}$("hud").textContent=`COINS ${s.c} LIVES ${s.l} BEST STREAK ${s.best}`}
+function save(){try{localStorage.rackup=JSON.stringify(s)}catch(e){}$("hud").textContent=`COINS ${s.c} BEST STREAK ${s.best}`}
 const words=()=>list;
 function rack(){say("");w="";used=[];found=[];draw()}
 function draw(){const r=cur;
@@ -40,9 +40,9 @@ $("v").innerHTML=`<div class="big">${w||"&nbsp;"}</div>${[...r].map((c,i)=>`<but
 function tap(i){w+=cur[i];used.push(i);draw()}
 function play(){if(!w)return;if(found.includes(w))say("You already played "+w);else if(words().includes(w)){const n=[...w].reduce((a,c)=>a+P[c],0);found.push(w);plink();say(`${w} scores ${n}`);if(w.length==7){boom();tada()}if(found.length==words().length){say("Rack cleared. Tap Next rack.");boom()}}else say(w+" isn’t in the word list");w="";used=[];save();draw()}
 function hint(){const x=words().find(a=>!found.includes(a));if(!x)return;if(s.c<20)return say("Not enough coins. Tap Rewards.");s.c-=20;say(`Try a ${x.length}-letter word starting with ${x[0]}`);save()}
-function two(){say("");if(s.l<1)return shop("Out of lives.");q=Math.random()<.5?pick(Y):pick(N);$("v").innerHTML=`<div class="big">${q}</div><button onclick="ans(true)">Valid word</button><button onclick="ans(false)">Not a word</button>`}
-function ans(a){const ok=Y.includes(q);let t;if(a==ok){streak++;s.best=Math.max(s.best,streak);t="Correct.";if(streak%5==0){t=`${streak} in a row!`;boom()}}else{streak=0;s.l--;s.d=Date.now();t=`Missed: ${q} is ${ok?"":"not "}valid.`}save();two();say(t)}
-function shop(t){$("v").innerHTML=`<button class="buy" onclick="get(30,0,'Test ad')">Watch an ad for 30 coins</button><button class="buy" onclick="get(0,Math.max(0,5-s.l),'Test ad')">Watch an ad to refill lives</button><p>Test mode: no real ads yet.</p><a href="privacy.html" style="color:inherit">Privacy policy</a>`;say(t||"")}
+function two(){say("");q=Math.random()<.5?pick(Y):pick(N);$("v").innerHTML=`<div class="big">${q}</div><button onclick="ans(true)">Valid word</button><button onclick="ans(false)">Not a word</button>`}
+function ans(a){const ok=Y.includes(q);let t;if(a==ok){streak++;s.best=Math.max(s.best,streak);t="Correct.";if(streak%5==0){t=`${streak} in a row!`;boom()}}else{streak=0;t=`Missed: ${q} is ${ok?"":"not "}valid.`}save();two();say(t)}
+function shop(t){$("v").innerHTML=`<button class="buy" onclick="get(10,0,'Test ad')">Watch an ad for 10 coins</button><p>Test mode: no real ads yet.</p><a href="privacy.html" style="color:inherit">Privacy policy</a>`;say(t||"")}
 function get(c,l,t){s.c+=c;s.l+=l;save();say(t+" complete.")}
 save();deal();rack();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")
