@@ -93,4 +93,27 @@ save();deal();rack();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")
 </script>
 <script src="board.js"></script>
-<script src="ads.js"></script></body></html>
+<script src="ads.js"></script><script>
+(()=>{const solve=c=>[...ALL].filter(x=>{const a=[...c];return[...x].every(l=>{const i=a.indexOf(l);return i>=0&&a.splice(i,1)})});
+const d0=deal;deal=()=>{d0();s.rk={c:cur,f:[]};save()};
+const dr=draw;draw=()=>{dr();const e=$("v").lastElementChild;if(found.length)e.innerHTML=`Found ${found.length} of ${list.length}. Tap a word for its meaning.<br>`+found.map(x=>`<button onclick="mean(['${x}'])">${x}</button>`).join("")};
+rack=()=>{s.view="rack";say("");w="";used=[];if(!s.rk)s.rk={c:cur,f:[]};cur=s.rk.c;found=s.rk.f;list=solve(cur);save();draw()};
+const b0=board;board=()=>{s.view="board";save();b0()};
+const t0=two;two=()=>{s.view="two";save();t0()};
+const a0=ans;ans=a=>{const x=q,ok=Y.includes(x);a0(a);if(ok){const b=document.createElement("button");b.textContent="Meaning of "+x;b.onclick=()=>mean([x]);$("m").append(document.createElement("br"),b)}};
+const g0=get;get=async(...a)=>{const before=s.c;await g0(...a);if(s.c>before){({board,rack,two}[s.view]||rack)();say("10 coins added.")}};
+const c0=cell;cell=i=>{if(!G.b[i])return c0(i);const out=[];for(const d of[1,BN]){const same=j=>j>=0&&j<121&&(d==BN||(j/BN|0)==(i/BN|0));let a=i;while(same(a-d)&&G.b[a-d])a-=d;let t="";for(let j=a;same(j)&&G.b[j];j+=d)t+=G.b[j];if(t.length>1)out.push(t)}mean(out)};
+if(s.view=="board")board();else if(s.view=="two")two();else rack();
+})();
+async function lookup(x){const k="def_"+x,l=x.toLowerCase();try{const c=localStorage[k];if(c)return JSON.parse(c)}catch(e){}
+const clean=h=>new DOMParser().parseFromString(h,"text/html").body.textContent.trim();let out=[],reached=false;
+try{const r=await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/"+l);reached=true;if(r.ok)(await r.json()).forEach(e=>e.meanings.forEach(m=>out.push(m.partOfSpeech+": "+m.definitions[0].definition)))}catch(e){}
+if(!out.length)try{const r=await fetch("https://en.wiktionary.org/api/rest_v1/page/definition/"+l);reached=true;if(r.ok)((await r.json()).en||[]).forEach(m=>{const d=m.definitions.map(d=>clean(d.definition)).find(t=>t);if(d)out.push(m.partOfSpeech.toLowerCase()+": "+d)})}catch(e){}
+out=out.slice(0,3);if(out.length){try{localStorage[k]=JSON.stringify(out)}catch(e){}return out}
+return[reached?"No meaning found for this word.":"Connect to the internet to see the meaning."]}
+function mean(words){document.getElementById("def")?.remove();const box=document.createElement("div");box.id="def";box.style.cssText="position:fixed;left:10px;right:10px;bottom:16px;max-height:60vh;overflow:auto;z-index:20;background:#fff6df;color:#2b1905;border-radius:14px;padding:14px;text-align:left;box-shadow:0 8px 24px #000b";
+const add=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;box.append(e);return e};
+words.forEach(x=>{add("h3",x).style.margin="4px 0";const p=add("div","Looking it up…");lookup(x).then(d=>{p.textContent="";d.forEach(t=>{const q=document.createElement("p");q.textContent=t;q.style.margin="4px 0";p.append(q)})})});
+add("button","Close").onclick=()=>box.remove();document.body.append(box)}
+</script>
+</body></html>
