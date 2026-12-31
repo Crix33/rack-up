@@ -127,12 +127,18 @@ const add=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;box.appe
 words.forEach(x=>{add("h3",x).style.margin="4px 0";const p=add("div","Looking it up…");lookup(x).then(d=>{p.textContent="";d.forEach(t=>{const q=document.createElement("p");q.textContent=t;q.style.margin="4px 0";p.append(q)})})});
 add("button","Close").onclick=()=>box.remove();document.body.append(box)}
 </script>
-<style>html body .grid{margin:0 -10px;padding:2px;gap:1.5px;border-radius:0}
+<style>html body .grid{touch-action:pan-x pan-y;margin:0 -10px;padding:2px;gap:1.5px;border-radius:0}
 html body #bg>.grid.zoom{grid-template-columns:repeat(11,44px);grid-auto-rows:44px;overflow:auto;max-height:100vw;gap:2px}
 html body .grid.zoom .c{width:44px;height:44px;font-size:14px}html body .grid.zoom .c.on{font-size:24px}html body .grid.zoom .c.on small{font-size:11px}</style>
 <script>(()=>{let z=false;try{z=localStorage.tczoom=="1"}catch(e){}const base=show;
 show=()=>{let g=document.querySelector("#bg .grid.zoom");const x=g?g.scrollLeft:null,y=g?g.scrollTop:null;base();g=document.querySelector("#bg .grid");if(!g)return;
-const b=document.createElement("button");b.textContent=z?"🔍 Show whole board":"🔍 Zoom board";b.style.cssText="grid-column:1/-1;order:0;height:32px;justify-self:center;margin:0;padding:6px 16px;font-size:13px";
-b.addEventListener("click",()=>{z=!z;try{localStorage.tczoom=z?"1":"0"}catch(e){}show()});g.before(b);
 if(z){g.classList.add("zoom");g.scrollLeft=x??(g.scrollWidth-g.clientWidth)/2;g.scrollTop=y??(g.scrollHeight-g.clientHeight)/2}};
+let focus=null,pd=0,pc=null,tap={t:0,i:-1};
+const zoom=(on,i)=>{if(on==z)return;z=on;try{localStorage.tczoom=on?"1":"0"}catch(e){}show();const g=document.querySelector("#bg .grid"),c=g&&g.children[i];if(on&&c){g.scrollLeft=c.offsetLeft-g.offsetLeft-g.clientWidth/2+22;g.scrollTop=c.offsetTop-g.offsetTop-g.clientHeight/2+22}};
+const index=el=>{const c=el&&el.closest("#bg .grid .c");return c?[...c.parentNode.children].indexOf(c):-1};
+const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+addEventListener("touchstart",e=>{if(e.touches.length==2&&e.target.closest("#bg .grid")){pd=dist(e.touches);pc=index(e.target);drag=null}},{passive:true});
+addEventListener("touchmove",e=>{if(!pd||e.touches.length!=2)return;const r=dist(e.touches)/pd;if(r>1.2){pd=0;zoom(true,pc)}else if(r<.83){pd=0;zoom(false,pc)}},{passive:true});
+addEventListener("touchend",()=>{pd=0});
+addEventListener("click",e=>{const i=index(e.target);if(i<0||G.b[i]||put[i]){tap={t:0,i:-1};return}const now=Date.now();if(tap.i==i&&now-tap.t<350){tap={t:0,i:-1};e.stopPropagation();zoom(!z,i)}else tap=sel<0?{t:now,i}:{t:0,i:-1}},true);
 if(document.getElementById("bg"))show()})()</script></body></html>
