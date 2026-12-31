@@ -146,4 +146,11 @@ addEventListener("touchstart",e=>{if(e.touches.length==2&&e.target.closest("#bg 
 addEventListener("touchmove",e=>{if(!pd||e.touches.length!=2)return;const r=dist(e.touches)/pd;if(r>1.2){pd=0;zoom(true,pc)}else if(r<.83){pd=0;zoom(false,pc)}},{passive:true});
 addEventListener("touchend",()=>{pd=0});
 addEventListener("click",e=>{const i=index(e.target);if(i<0||G.b[i]||put[i]){tap={t:0,i:-1};return}const now=Date.now();if(tap.i==i&&now-tap.t<350){tap={t:0,i:-1};e.stopPropagation();zoom(!z,i)}else tap=sel<0?{t:now,i}:{t:0,i:-1}},true);
-if(document.getElementById("bg"))show()})()</script></body></html>
+if(document.getElementById("bg"))show()})()</script><style>html body #v button.buy{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 20px;padding:14px 16px;border-radius:18px;text-align:left;color:#fff;background:linear-gradient(#ffffff38,#0000 50%,#00000026) var(--c)}
+html body #v button.buy.r1{--c:#1f8f4e;--l:#6fe09a;--d:#0f5a2f}html body #v button.buy.r2{--c:#d98a0b;--l:#ffd66b;--d:#8a5200}
+.buy i{font-style:normal;font-size:30px}.buy span{flex:1;font-size:18px}.buy span small{display:block;font-size:12px;font-weight:500;opacity:.9}.buy b{font-size:18px;padding:7px 12px;border-radius:99px;background:#04261acc;color:#ffe9a8;white-space:nowrap}</style>
+<script>(()=>{let running=false;
+shop=t=>{$("v").innerHTML=`<button class="buy r1"><i>🎬</i><span>Watch 1 ad<small>Quick top-up</small></span><b>+10 🪙</b></button><button class="buy r2"><i>🎁</i><span>Watch 2 ads<small>Best reward, back to back</small></span><b>+30 🪙</b></button><p>Test mode: no real ads yet.</p><a href="privacy.html" style="color:inherit">Privacy policy</a>`;say(t||"");
+const watch=async(n,c)=>{if(running)return;running=true;for(let i=1;i<=n;i++){const before=s.l;await get(0,1,"Test ad "+i+" of "+n);if(s.l<=before){running=false;say("Watch the full ad to get your coins.");return}}
+s.c+=c;save();running=false;({board,rack,two}[s.view]||rack)();say(c+" coins added.")};
+$("v").querySelector(".r1").addEventListener("click",()=>watch(1,10));$("v").querySelector(".r2").addEventListener("click",()=>watch(2,30))}})()</script></body></html>
