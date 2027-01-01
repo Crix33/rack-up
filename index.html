@@ -178,4 +178,6 @@ body:has(.found):not(.menu) h1,body:has(.found):not(.menu) #hud,body:has(.found)
 html body:has(.found) .big{font-size:min(42px,11vw);margin:8px 0;min-height:48px;white-space:nowrap}
 html body #v .found{max-height:calc(100vh - 340px);min-height:120px;overflow:auto;font-size:13px;margin-top:8px;line-height:1.4}
 html body #v .found button{margin:3px;padding:5px 9px;font-size:13px;border-width:1px;border-radius:8px;box-shadow:0 2px 0 var(--d)}</style>
-<script>(()=>{const d=draw;draw=()=>{d();$("v").lastElementChild.classList.add("found")};if(s.view!="board"&&s.view!="two"){draw();document.body.classList.add("menu")}})()</script></body></html>
+<script>(()=>{const d=draw;draw=()=>{d();$("v").lastElementChild.classList.add("found")};if(s.view!="board"&&s.view!="two"){draw();document.body.classList.add("menu")}})()</script><style>html body #bg>button[onclick^="newGame"],html body #bg>button[onclick^="G.easy"],html body #bg>button[onclick^="bShuffle"]{height:42px;font-size:15px}
+html body #bg>button[onclick^="newGame"]::before{font-size:15px}
+html body #bg>.grid{width:min(100vw,calc(100vh - 335px))}html body #bg>.grid.zoom{max-height:min(100vw,calc(100vh - 335px))}</style></body></html>
