@@ -209,4 +209,10 @@ toot=()=>{const m=s.snd||0;if(m==0)soft(t0,.3);else if(m==1)buzz([60,60,150])};
 window.blast=(t,d)=>{if(!s.snd)b0(t,d)};
 tada=loud=>{const m=s.snd||0;if(m==0)soft(f0,loud===true?1:.3);else if(m==1)buzz(loud===true?[200,100,200,100,500]:[80,50,80,50,160])};
 const b=document.createElement("button");b.id="snd";const label=()=>b.textContent=names[s.snd||0];
-b.addEventListener("click",()=>{s.snd=((s.snd||0)+1)%3;save();label();plink()});document.querySelector("nav").after(b);label()})()</script></body></html>
+b.addEventListener("click",ev=>{ev.stopPropagation();s.snd=((s.snd||0)+1)%3;save();label();plink()});document.querySelector("nav").append(b);label()})()</script><style>html body nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:8px 4px 14px}
+html body:has(#bg):not(.menu) nav,html body:has(.found):not(.menu) nav{display:none}
+html body nav button,html body nav #snd{display:block;width:calc(50% - 5px);height:52px;min-height:0;margin:0!important;padding:2px 4px;font-size:16px}
+html body nav #snd{--c:#1a4673;--l:#4d80b5;--d:#0b2442}
+html body:has(#bg) nav button,html body:has(.found) nav button{height:40px;font-size:13px}
+html body #bg>button[onclick^="newGame"],html body #bg>button[onclick^="G.easy"]{margin-top:10px}
+html body #bg>.grid{width:min(100vw,calc(100vh - 347px))}html body #bg>.grid.zoom{max-height:min(100vw,calc(100vh - 347px))}</style></body></html>
