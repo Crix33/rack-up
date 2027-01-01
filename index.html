@@ -172,4 +172,10 @@ html body #bg>button[onclick^="bShuffle"]{max-width:none;height:32px;font-size:1
 const label=()=>b.textContent="☰ Menu   🪙 "+s.c+(document.body.classList.contains("menu")?"  ▴":"  ▾");
 b.addEventListener("click",()=>{document.body.classList.toggle("menu");label()});
 document.querySelector("nav").addEventListener("click",()=>{document.body.classList.remove("menu");label()});
-new MutationObserver(label).observe($("hud"),{childList:true,subtree:true,characterData:true});label()})()</script></body></html>
+new MutationObserver(label).observe($("hud"),{childList:true,subtree:true,characterData:true});label()})()</script><style>body:has(.found){min-height:0}body:has(.found) main{padding:4px 10px}
+body:has(.found) #menu{display:block;width:100%;height:32px;margin:0 0 6px;padding:0;font-size:13px}
+body:has(.found):not(.menu) h1,body:has(.found):not(.menu) #hud,body:has(.found):not(.menu) nav{display:none}
+html body:has(.found) .big{font-size:min(42px,11vw);margin:8px 0;min-height:48px;white-space:nowrap}
+html body #v .found{max-height:calc(100vh - 340px);min-height:120px;overflow:auto;font-size:13px;margin-top:8px;line-height:1.4}
+html body #v .found button{margin:3px;padding:5px 9px;font-size:13px;border-width:1px;border-radius:8px;box-shadow:0 2px 0 var(--d)}</style>
+<script>(()=>{const d=draw;draw=()=>{d();$("v").lastElementChild.classList.add("found")};if(s.view!="board"&&s.view!="two"){draw();document.body.classList.add("menu")}})()</script></body></html>
