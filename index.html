@@ -153,4 +153,23 @@ html body #v button.buy.r1{--c:#1f8f4e;--l:#6fe09a;--d:#0f5a2f}html body #v butt
 shop=t=>{$("v").innerHTML=`<button class="buy r1"><i>🎬</i><span>Watch 1 ad<small>Quick top-up</small></span><b>+10 🪙</b></button><button class="buy r2"><i>🎁</i><span>Watch 2 ads<small>Best reward, back to back</small></span><b>+30 🪙</b></button><p>Test mode: no real ads yet.</p><a href="privacy.html" style="color:inherit">Privacy policy</a>`;say(t||"");
 const watch=async(n,c)=>{if(running)return;running=true;for(let i=1;i<=n;i++){const before=s.l;await get(0,1,"Test ad "+i+" of "+n);if(s.l<=before){running=false;say("Watch the full ad to get your coins.");return}}
 s.c+=c;save();running=false;({board,rack,two}[s.view]||rack)();say(c+" coins added.")};
-$("v").querySelector(".r1").addEventListener("click",()=>watch(1,10));$("v").querySelector(".r2").addEventListener("click",()=>watch(2,30))}})()</script></body></html>
+$("v").querySelector(".r1").addEventListener("click",()=>watch(1,10));$("v").querySelector(".r2").addEventListener("click",()=>watch(2,30))}})()</script><style>#menu{display:none}
+body:has(#bg){min-height:0}body:has(#bg) main{padding:4px 10px}
+body:has(#bg) #menu{display:block;width:100%;height:32px;margin:0 0 6px;padding:0;font-size:13px}
+body:has(#bg):not(.menu) h1,body:has(#bg):not(.menu) #hud,body:has(#bg):not(.menu) nav{display:none}
+#m:empty{display:none}
+html body #bg{gap:6px 5px}html body #bg>p{font-size:13px;line-height:1.25}html body #bg>p small{display:inline;margin-left:6px;font-size:9px}html body #bg>p br{display:none}
+html body #bg>.grid{width:min(100vw,calc(100vh - 315px));justify-self:center;margin:0 -10px}
+html body #bg>.grid.zoom{max-height:min(100vw,calc(100vh - 315px))}
+html body .grid .c{min-height:0}
+html body #bg>div:not(.grid):not(.sep){width:100%;max-width:340px;justify-self:center;padding-bottom:4px}
+html body #bg>div.sep{height:7px}
+html body #bg>button[onclick]{width:100%;max-width:50px;justify-self:center;font-size:11px}
+html body #bg>button[onclick]::before{font-size:14px;margin:0}
+html body #bg>button[onclick^="newGame"],html body #bg>button[onclick^="G.easy"]{max-width:none;height:32px;font-size:12px}
+html body #bg>button[onclick^="bShuffle"]{max-width:none;height:32px;font-size:12px}</style>
+<script>(()=>{const b=document.createElement("button");b.id="menu";document.querySelector("main").prepend(b);
+const label=()=>b.textContent="☰ Menu   🪙 "+s.c+(document.body.classList.contains("menu")?"  ▴":"  ▾");
+b.addEventListener("click",()=>{document.body.classList.toggle("menu");label()});
+document.querySelector("nav").addEventListener("click",()=>{document.body.classList.remove("menu");label()});
+new MutationObserver(label).observe($("hud"),{childList:true,subtree:true,characterData:true});label()})()</script></body></html>
