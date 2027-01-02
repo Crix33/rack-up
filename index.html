@@ -229,4 +229,4 @@ const open=()=>{document.getElementById("help")?.remove();const o=document.creat
 const add=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;box.append(e);return e};add("h2","How to play");
 parts.forEach(([h,...ps])=>{add("h3",h);ps.forEach(p=>add("p",p))});add("button","Let’s play").addEventListener("click",()=>o.remove());document.body.append(o)};
 const b=document.createElement("button");b.id="how";b.textContent="❓ How to play";b.addEventListener("click",open);document.querySelector("nav").append(b);
-try{if(!localStorage.tchelp){localStorage.tchelp="1";open()}}catch(e){}})()</script></body></html>
+try{if(!localStorage.tchelp){localStorage.tchelp="1";open()}}catch(e){}})()</script><style>html body:has(.found) nav #snd,html body:has(.found) nav #how,html body:has(#bg) nav #snd,html body:has(#bg) nav #how{height:40px;font-size:13px}</style></body></html>
