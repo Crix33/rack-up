@@ -215,4 +215,18 @@ html body nav button,html body nav #snd{display:block;width:calc(50% - 5px);heig
 html body nav #snd{--c:#1a4673;--l:#4d80b5;--d:#0b2442}
 html body:has(#bg) nav button,html body:has(.found) nav button{height:40px;font-size:13px}
 html body #bg>button[onclick^="newGame"],html body #bg>button[onclick^="G.easy"]{margin-top:10px}
-html body #bg>.grid{width:min(100vw,calc(100vh - 347px))}html body #bg>.grid.zoom{max-height:min(100vw,calc(100vh - 347px))}</style></body></html>
+html body #bg>.grid{width:min(100vw,calc(100vh - 347px))}html body #bg>.grid.zoom{max-height:min(100vw,calc(100vh - 347px))}</style><style>html body nav #how{--c:#12969d;--l:#45d3d6;--d:#09595f}
+#help{position:fixed;inset:0;z-index:40;background:#000b;padding:16px;display:flex}
+#help div{margin:auto;max-width:420px;max-height:100%;overflow:auto;background:#fff6df;color:#2b1905;border-radius:16px;padding:16px;text-align:left;font-size:15px;line-height:1.4}
+#help h2{margin:0 0 4px;font-size:22px;text-align:center}#help h3{margin:12px 0 2px;font-size:16px;color:#0d6a3e}#help p{margin:3px 0;min-height:0}#help button{display:block;width:100%;margin:14px 0 2px}</style>
+<script>(()=>{const parts=[["Getting around","Pick a mode from the top buttons. On the board and rack screens, tap ☰ Menu to show them."],
+["Board game","Drag a letter to the board, or tap it and then tap a square. The first word must cover the ★. Then tap Play.","Every later word must connect to one on the board. Use all 7 letters for 40 bonus points.","2L and 3L multiply a letter. 2W and 3W multiply the word.","Recall takes letters back. Pass skips your turn. Shuffle mixes your rack. Tap 💻 to choose easy, medium or hard.","Pinch or double-tap an empty square to zoom.","Tap any played letter to see what the word means."],
+["Rack drill","Make as many words as you can from the 7 letters. Tap a found word for its meaning. Tap Next for new letters."],
+["Two-letter drill","Decide if the two letters make a real word. Every 5 right in a row earns fireworks."],
+["Coins","Hint and Swap cost 20 coins. Win a board game for 10. In Rewards, watch 1 ad for 10 or 2 ads for 30."],
+["Sound","Tap the sound button in the menu to choose Sound, Vibrate or Off."]];
+const open=()=>{document.getElementById("help")?.remove();const o=document.createElement("div");o.id="help";const box=document.createElement("div");o.append(box);
+const add=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;box.append(e);return e};add("h2","How to play");
+parts.forEach(([h,...ps])=>{add("h3",h);ps.forEach(p=>add("p",p))});add("button","Let’s play").addEventListener("click",()=>o.remove());document.body.append(o)};
+const b=document.createElement("button");b.id="how";b.textContent="❓ How to play";b.addEventListener("click",open);document.querySelector("nav").append(b);
+try{if(!localStorage.tchelp){localStorage.tchelp="1";open()}}catch(e){}})()</script></body></html>
